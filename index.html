@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bitcoin 101 (Middle School Edition)</title>
+  <style>
+    :root {
+      --bg: #0f1226;
+      --card: #171a35;
+      --text: #f4f7ff;
+      --muted: #b9c2ff;
+      --accent: #f7931a;
+      --good: #3ddc97;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 10%, #1f2553 0%, var(--bg) 45%);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+    }
+    .deck {
+      width: min(980px, 100%);
+      height: min(620px, 86vh);
+      background: color-mix(in oklab, var(--card) 92%, black 8%);
+      border: 1px solid #2a2e57;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px #0008;
+      display: grid;
+      grid-template-rows: 1fr auto;
+      overflow: hidden;
+    }
+    .slides {
+      position: relative;
+      padding: clamp(18px, 3.4vw, 40px);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: clamp(18px, 3.4vw, 40px);
+      display: none;
+      gap: 16px;
+      align-content: center;
+      animation: fade .25s ease;
+    }
+    .slide.active { display: grid; }
+    h1, h2 { margin: 0 0 8px; line-height: 1.1; }
+    h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
+    h2 { font-size: clamp(1.4rem, 4vw, 2.2rem); }
+    p, li { font-size: clamp(1rem, 2.1vw, 1.25rem); color: var(--muted); }
+    .big { color: var(--text); font-size: clamp(1.2rem, 3vw, 1.8rem); }
+    ul { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+    .tag {
+      display: inline-block;
+      background: #f7931a22;
+      color: #ffbd63;
+      border: 1px solid #f7931a44;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 700;
+      font-size: .82rem;
+      letter-spacing: .02em;
+    }
+    .controls {
+      border-top: 1px solid #2a2e57;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #10132b;
+    }
+    button {
+      border: 1px solid #334085;
+      background: #1b2350;
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.15); }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .progress {
+      flex: 1;
+      margin-inline: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #263063;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), #ffd084);
+      transition: width .25s ease;
+    }
+    .footer-note {
+      font-size: .85rem;
+      color: #93a0e7;
+      text-align: right;
+      margin-top: 6px;
+    }
+    .yes { color: var(--good); font-weight: 700; }
+    @keyframes fade { from { opacity: .35; transform: translateY(4px);} to {opacity: 1; transform: none;} }
+  </style>
+</head>
+<body>
+  <main class="deck" aria-label="Bitcoin slideshow">
+    <section class="slides">
+      <article class="slide active">
+        <span class="tag">Bitcoin 101</span>
+        <h1>Bitcoin for Middle Schoolers 💡</h1>
+        <p class="big">Think of Bitcoin as <strong>internet money</strong> no single bank controls.</p>
+        <p>Use arrow keys or buttons to move through slides.</p>
+      </article>
+
+      <article class="slide">
+        <h2>What is Bitcoin?</h2>
+        <ul>
+          <li>A digital currency (no coins in your pocket).</li>
+          <li>People send it online, like sending a message.</li>
+          <li>It uses a shared public record called a <strong>blockchain</strong>.</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>What is a blockchain?</h2>
+        <ul>
+          <li>Imagine a giant class notebook everyone can see.</li>
+          <li>Every page has transaction records.</li>
+          <li>Once written, pages are super hard to erase or fake.</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>Who created Bitcoin?</h2>
+        <ul>
+          <li>In 2008, someone (or a group) named <strong>Satoshi Nakamoto</strong> published the idea.</li>
+          <li>In 2009, the Bitcoin network started.</li>
+          <li>No one knows Satoshi’s real identity for sure.</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>Why was it created?</h2>
+        <ul>
+          <li>To let people move money without needing a middleman bank.</li>
+          <li>To create money with fixed rules (only 21 million bitcoin will ever exist).</li>
+          <li>To make transactions global and open 24/7.</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>Why is Bitcoin important?</h2>
+        <ul>
+          <li>It introduced a new way to trust money on the internet.</li>
+          <li>It inspired many other crypto projects and new tech.</li>
+          <li>In some places, people use it when local money is unstable.</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>Important to know ⚠️</h2>
+        <ul>
+          <li>Bitcoin price can move up and down a lot.</li>
+          <li>Scams exist — never share wallet passwords/seed phrases.</li>
+          <li>It’s cool tech, but not “free money.”</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>Quick timeline</h2>
+        <ul>
+          <li><strong>2008:</strong> Bitcoin whitepaper published.</li>
+          <li><strong>2009:</strong> Network launches, first block mined.</li>
+          <li><strong>2010:</strong> First known real-world purchase (pizza 🍕).</li>
+          <li><strong>Today:</strong> Used, debated, studied worldwide.</li>
+        </ul>
+      </article>
+
+      <article class="slide">
+        <h2>The big idea</h2>
+        <p class="big">Bitcoin showed the world that digital money can run on code + math + community, not just banks.</p>
+        <p class="yes">Now you know the basics. 🚀</p>
+      </article>
+    </section>
+
+    <nav class="controls" aria-label="slideshow controls">
+      <button id="prev" aria-label="Previous slide">← Prev</button>
+      <div class="progress" aria-hidden="true"><div id="bar" class="bar"></div></div>
+      <span id="count" aria-live="polite">1 / 9</span>
+      <button id="next" aria-label="Next slide">Next →</button>
+    </nav>
+  </main>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const prev = document.getElementById('prev');
+    const next = document.getElementById('next');
+    const count = document.getElementById('count');
+    const bar = document.getElementById('bar');
+    let i = 0;
+
+    function render() {
+      slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      count.textContent = `${i + 1} / ${slides.length}`;
+      bar.style.width = `${((i + 1) / slides.length) * 100}%`;
+      prev.disabled = i === 0;
+      next.disabled = i === slides.length - 1;
+    }
+
+    prev.addEventListener('click', () => { if (i > 0) i--; render(); });
+    next.addEventListener('click', () => { if (i < slides.length - 1) i++; render(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') next.click();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prev.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>
